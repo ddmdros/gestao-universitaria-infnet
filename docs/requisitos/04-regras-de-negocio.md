@@ -20,3 +20,5 @@ Fonte: [enunciado TP](../infnet/TP1/enunciado.md).
 | RN11 | Somente o Bibliotecário/Administrador pode cadastrar ou alterar os registros do acervo e dos membros, processar operações administrativas e gerenciar multas. | Transversal (acesso do adm) |
 | RN12 | Os membros devem possuir cadastro válido para realizar empréstimos e reservas.| Membros |
 | RN13 | Documentos válidos para criação de credenciais (D07): <br/>Estudante: atestado de matrícula/histórico escolar recente (últimos 3 meses)<br/>Professor: contracheque recente (últimos 3 meses)<br/>Funcionário: contracheque recente (últimos 3 meses)<br/>Bibliotecário e administrador de credenciais: contracheque recente (últimos 3 meses)| Credenciais |
+| RN14 | A multa diária por atraso é de R$5,00. (D10)| Multa |
+| RN15 | O sistema bloqueia o empréstimo de novos exemplares quando a soma das multas não pagas do membro é igual ou superior a R$25,00 (D11) | Multa, Empréstimo |

@@ -15,3 +15,5 @@ Registra e define termos relevantes ao projeto para evitar ambiguidades.
 **Condição adequada**: estado de conservação conservado (RN04, RF16)
 
 **Disponível**: condição adequada e sem empréstimo ativo (RN04, RN06, RF28, D02)
+
+**Empréstimo ativo**: o membro pegou um exemplar emprestado e ainda não o devolveu.

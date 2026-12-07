@@ -33,6 +33,7 @@
 | RF17 | O sistema deve recusar o empréstimo de um exemplar emprestado | RN05 |
 | RF18 | O sistema deve permitir que somente o administrador processe empréstimos | RN11, A02, D05 |
 | RF19 | O sistema deve calcular o prazo de 14 dias corridos de devolução automaticamente quando um empréstimo é realizado. A data de retirada é o dia 0, e não contabiliza para os 14 dias corridos do prazo de devolução. | RN01, D01 |
+| RF41 | O sistema deve bloquear o empréstimo de novos exemplares quando a soma das multas não pagas do membro é igual ou superior a R$25,00 | RN15 |
 
 ## Processar devolução
 | ID   | Requisito funcional                                                              | Origem         |

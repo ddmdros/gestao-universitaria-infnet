@@ -47,7 +47,7 @@ Fonte: [enunciado TP](enunciado.md).
 | ID | Nome | Entidades | Papel |
 |---|---|---|---|
 | A01 | Membro | Membro | Pode consultar o acervo, verificar a disponibilidade dos livros, solicitar empréstimos e devoluções e realizar reservas|
-| A02 | Administrador (ver [`D03`](justificativas/decisoes.md)) |  | Responsável por cadastrar, consultar, atualizar e remover registros do acervo e dos membros, processar empréstimos e devoluções, gerenciar reservas e multas por atraso |
+| A02 | Administrador (ver [`D03`](../../justificativas/decisoes.md)) |  | Responsável por cadastrar, consultar, atualizar e remover registros do acervo e dos membros, processar empréstimos e devoluções, gerenciar reservas e multas por atraso |
 
 ### Entidades
 
@@ -535,11 +535,11 @@ O administrador realiza a operação de remoção de um exemplar, e o sistema re
 
 #### Dúvidas em aberto
 
-Ver [dúvidas em aberto](justificativas/duvidas.md) com estado "Aberto"
+Ver [dúvidas em aberto](../../justificativas/duvidas.md) com estado "Aberto"
 
 #### Pendências
 
-Ver [Pendências](justificativas/pendencias.md) com estado "Aberto"
+Ver [Pendências](../../justificativas/pendencias.md) com estado "Aberto"
 
 ### Decisões
 
@@ -619,7 +619,7 @@ O texto abaixo foi produzido pela IA, pois o meu harness fez esse registro (e el
 | Explicou conceitos: RF x RNF, RNF mensurável, casos de uso, include/extend, escopo e suposições | Requisitos, casos de uso e escopo | 04/11 a 20/11 |
 | Revisou os textos escritos pelo aluno e apontou erros, sem reescrevê-los | RFs, RNFs, casos de uso e escopo | 04/11 a 20/11 |
 | Editou o diagrama de casos de uso (XML do draw.io e exportação do PNG), com autorização do professor relatada pelo aluno | `docs/casos-de-uso/diagramas/` | 20/11 |
-| Aplicou ajustes mecânicos: formatação, IDs e destinos de link | `docs/requisitos`, `docs/casos-de-uso` e `docs/infnet/TP1/justificativas` | 20/11 |
+| Aplicou ajustes mecânicos: formatação, IDs e destinos de link | `docs/requisitos`, `docs/casos-de-uso` e `../../justificativas` | 20/11 |
 | Conferiu o ambiente: JDKs instalados, SDK do projeto e pasta de código-fonte | IntelliJ e JDK 21 | 20/11 |
 | Propôs o código da exceção de colagem do hook, que o aluno revisou e aplicou | `.claude/hooks/bloqueia-escrita-docs.mjs` | 20/11 |
 | Copiou literalmente para este relatório as seções escritas pelo aluno e gerou o Word e o PDF no template da faculdade, por script | `relatorio.md` e PDF | 20/11 |

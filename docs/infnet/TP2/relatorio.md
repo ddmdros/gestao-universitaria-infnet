@@ -8,3 +8,13 @@ Link para o repositório: https://github.com/ddmdros/gestao-universitaria-infnet
 ## Introdução
 
 Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engenharia de Software. Neste projeto, o aluno deve desenvolver um sistema para uma biblioteca universitária fictícia. Ver [Enunciado do TP2](enunciado.md).
+
+
+## Diagramas
+
+### Diagramas de classes
+### Diagramas de sequência e comunicação
+
+## Rastreabilidade modelo-código
+
+

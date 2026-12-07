@@ -10,8 +10,8 @@
 // Bash e PowerShell continuam bloqueados.
 // Recebe o JSON da ferramenta pela entrada padrão. Exit 2 = bloqueia a chamada
 // e envia a mensagem de stderr de volta ao agente.
-import { readFileSync } from "node:fs";
-import { isAbsolute, relative, resolve, sep } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 const input = JSON.parse(readFileSync(0, "utf8"));
 const projectDir = resolve(process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd());
@@ -22,6 +22,47 @@ const MENSAGEM_CONTEUDO =
   "Bloqueado pelo hook: a edição muda texto, não só formatação ou ponteiros (IDs e links). Mande o trecho no chat para o aluno aplicar.";
 
 const PASTAS_EDITAVEIS = ["docs/casos-de-uso", "docs/requisitos", "docs/infnet/TP1/justificativas"];
+const ARQUIVOS_DE_COLAGEM = ["docs/infnet/TP1/relatorio.md"];
+const MENSAGEM_COLAGEM =
+    "Bloqueado pelo hook: no relatório o agente só pode colar linhas que já existem em docs/requisitos, docs/casos-de-uso ou docs/infnet/TP1/justificativas.";
+
+function deColagem(caminho) {
+  const rel = caminhoRelativo(caminho).split(sep).join("/");
+  return ARQUIVOS_DE_COLAGEM.includes(rel);
+}
+
+function normalizarLinha(linha) {
+  return linha.replace(/\r/g, "").replace(/^#+[ \t]*/, "").replace(/\]\([^)]*\)/g, "]()").trim();
+}
+
+function linhasDoAluno() {
+  const linhas = new Set();
+  const visitar = (dir) => {
+    let itens = [];
+    try { itens = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const it of itens) {
+      const p = join(dir, it.name);
+      if (it.isDirectory()) visitar(p);
+      else if (it.name.endsWith(".md")) {
+        for (const l of readFileSync(p, "utf8").split("\n")) linhas.add(normalizarLinha(l));
+      }
+    }
+  };
+  for (const pasta of PASTAS_EDITAVEIS) visitar(resolve(projectDir, pasta));
+  return linhas;
+}
+
+function edicaoDeColagem(edits) {
+  const fontes = linhasDoAluno();
+  return edits.every((e) => {
+    const antigas = new Set(String(e.old_string ?? "").split("\n").map(normalizarLinha));
+    return String(e.new_string ?? "")
+        .split("\n")
+        .map(normalizarLinha)
+        .every((l) => l === "" || antigas.has(l) || fontes.has(l));
+  });
+}
+
 
 function caminhoRelativo(caminho) {
   const alvo = resolve(input.cwd || projectDir, caminho);
@@ -65,9 +106,15 @@ let mensagem = MENSAGEM;
 
 if (["Edit", "MultiEdit"].includes(input.tool_name)) {
   const alvo = input.tool_input?.file_path;
+
   if (alvo && dentroDoProjeto(alvo)) {
     const edits = input.tool_name === "Edit" ? [input.tool_input] : input.tool_input?.edits || [];
-    if (!editavel(alvo)) bloquear = true;
+    if (deColagem(alvo)) {
+      if (!edicaoDeColagem(edits)) {
+        bloquear = true;
+        mensagem = MENSAGEM_COLAGEM;
+      }
+    } else if (!editavel(alvo)) bloquear = true;
     else if (!edicaoMecanica(edits)) {
       bloquear = true;
       mensagem = MENSAGEM_CONTEUDO;

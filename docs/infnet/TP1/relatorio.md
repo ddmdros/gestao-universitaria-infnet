@@ -175,7 +175,7 @@ Fonte: [enunciado TP](enunciado.md).
 
 O diagrama abaixo ilustra os principais casos de uso:
 
-![diagrama-casos-de-uso](../../casos-de-uso/diagramas/diagramas-casos-de-uso.png)
+![diagrama-casos-de-uso](../../diagramas/diagramas-casos-de-uso.png)
 
 ### Índice
 
@@ -618,7 +618,7 @@ O texto abaixo foi produzido pela IA, pois o meu harness fez esse registro (e el
 |---|---|---|
 | Explicou conceitos: RF x RNF, RNF mensurável, casos de uso, include/extend, escopo e suposições | Requisitos, casos de uso e escopo | 04/11 a 20/11 |
 | Revisou os textos escritos pelo aluno e apontou erros, sem reescrevê-los | RFs, RNFs, casos de uso e escopo | 04/11 a 20/11 |
-| Editou o diagrama de casos de uso (XML do draw.io e exportação do PNG), com autorização do professor relatada pelo aluno | `docs/casos-de-uso/diagramas/` | 20/11 |
+| Editou o diagrama de casos de uso (XML do draw.io e exportação do PNG), com autorização do professor relatada pelo aluno | `../../diagramas` | 20/11 |
 | Aplicou ajustes mecânicos: formatação, IDs e destinos de link | `docs/requisitos`, `docs/casos-de-uso` e `../../justificativas` | 20/11 |
 | Conferiu o ambiente: JDKs instalados, SDK do projeto e pasta de código-fonte | IntelliJ e JDK 21 | 20/11 |
 | Propôs o código da exceção de colagem do hook, que o aluno revisou e aplicou | `.claude/hooks/bloqueia-escrita-docs.mjs` | 20/11 |

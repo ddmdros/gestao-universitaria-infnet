@@ -1,0 +1,41 @@
+@startuml
+abstract class Usuario{
+- nome : String
+- matricula : String
+}
+
+class Membro extends Usuario{
+- tipo : TipoMembro
+}
+
+class Administrador extends Usuario{
+
+}
+
+class Livro{
+- id : Long
+- titulo : String
+- autor : String
+- isbn: String
+}
+
+class Exemplar{
+- codigoPatrimonio : String
+- estadoConservacao : EstadoConservacao
+}
+
+enum TipoMembro{
+FUNCIONARIO
+PROFESSOR
+ALUNO
+}
+
+enum EstadoConservacao{
+CONSERVADO
+DANIFICADO
+EM_REPARO
+APOSENTADO
+}
+
+Livro "1" <-- "0..*" Exemplar
+@enduml

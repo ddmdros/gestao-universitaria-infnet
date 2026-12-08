@@ -21,6 +21,7 @@ class Livro{
 + Livro(titulo : String, autor : String, isbn : String)
 + getId() : String
 + getIsbn() : String
++ getTitulo() : String
 }
 
 class ValidadorIsbn{
@@ -32,12 +33,15 @@ class Exemplar{
 - codigoPatrimonio : String
 - estadoConservacao : EstadoConservacao
 - emprestado : boolean
++ Exemplar(livro : Livro, codigoPatrimonio : String, estadoConservacao : EstadoConservacao)
 }
 
 class Acervo{
 - acervoLivros : Map<String, Livro>
 + adicionaLivro(livro : Livro) : void
++ getAcervoLivros() : Map<String, Livro>
 }
+
 
 enum TipoMembro{
 FUNCIONARIO
@@ -62,4 +66,6 @@ class LivroDuplicadoException extends Exception{
 
 Livro "1" <-- "0..*" Exemplar
 Livro ..> ValidadorIsbn
+Livro "0..*" <-- "1" Acervo
+
 @enduml

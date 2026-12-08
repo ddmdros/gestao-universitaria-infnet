@@ -23,5 +23,6 @@ Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (d
 |---|---|
 | DM01 | Optei por não inserir métodos privados no diagrama de classes para não poluir tanto o diagrama. |
 | DM02 | ISBN-10 e ISBN-13 do mesmo livro passam como dois. É um problema conhecido. O sistema aceita as duplicatas. Minha ideia de solução definitiva é converter ISBN-10 em ISBN-13 direto no construtor e padronizar tudo como ISBN-13, mas isso foge do escopo do TP2.|
+| DM03 | Não incluí o BibliotecaApp no diagrama de classes para fins de economia de espaço. |
 
 

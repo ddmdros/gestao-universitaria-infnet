@@ -15,5 +15,5 @@
 | P12  | ~~Oito RFs dizem "somente administrador", mas nada foi definido sobre autenticação~~ | Revista e resolvida | ~~Seção de verificação e login criada em RF; distinçao entre bibliotecário e administrador de credenciais criada~~ Administrador, que herda de usuário, passa a fazer a validação de credenciais |
 | P13 | Falta criar os UC07 e 08 | Aberto | Fica para o TP2 |
 | P14 | Definir campos obrigatórios de livro e exemplar | Aberto | Fica para o TP2 |
-| P15 | ~~Definir por qual atributo livros e exemplares serão identificados pelo sistema~~ | Resolvido | exemplares por codigoPatrimonio : String e livros com id : Long |
+| P15 | ~~Definir por qual atributo livros e exemplares serão identificados pelo sistema~~ | Resolvido | exemplares por codigoPatrimonio : String e livros com id : String |
 | P16 | Escrever casos de uso faltantes (UC04-UC08) | Aberto | Fica para o TP2 |

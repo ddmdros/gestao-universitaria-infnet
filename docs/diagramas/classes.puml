@@ -5,23 +5,32 @@ abstract class Usuario{
 }
 
 class Membro extends Usuario{
-- tipo : TipoMembro
+- tipoMembro : TipoMembro
 }
 
 class Administrador extends Usuario{
-
 }
 
 class Livro{
-- id : Long
+- id : String
 - titulo : String
 - autor : String
 - isbn: String
+- {static} qtdLivrosCriados : long
++ Livro(titulo : String, autor : String, isbn : String)
++ getId() : String
+
 }
 
 class Exemplar{
 - codigoPatrimonio : String
 - estadoConservacao : EstadoConservacao
+- emprestado : boolean
+}
+
+class Acervo{
+- acervoLivros : Map<String, Livro>
++ adicionaLivro(livro : Livro) : void
 }
 
 enum TipoMembro{
@@ -36,6 +45,7 @@ DANIFICADO
 EM_REPARO
 APOSENTADO
 }
+
 
 Livro "1" <-- "0..*" Exemplar
 @enduml

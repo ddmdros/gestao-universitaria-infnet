@@ -1,3 +1,4 @@
+import exceptions.IsbnInvalidoException;
 import models.Acervo;
 import models.Livro;
 
@@ -8,7 +9,7 @@ public class BibliotecaApp {
 
     private static final Scanner sc = new Scanner(System.in);
 
-     public static void exibeMenu() {
+    public static void exibeMenu() {
         System.out.println("\n*** MENU ***");
         System.out.println("1. Cadastrar livro");
         System.out.println("2. Opção 2");
@@ -29,7 +30,7 @@ public class BibliotecaApp {
 
     public static void main(String[] args) {
         Acervo acervo = new Acervo();
-         int opcao;
+        int opcao;
 
         do {
             exibeMenu();
@@ -42,23 +43,16 @@ public class BibliotecaApp {
                     String titulo = sc.nextLine();
                     System.out.println("Digite o autor do livro: ");
                     String autor = sc.nextLine();
-                    System.out.println("Digite o código ISBN do livro: "); // falta validar
+                    System.out.println("Digite o código ISBN do livro: ");
                     String isbn = sc.nextLine();
 
-                    try{
-                        Livro livro = new Livro(titulo, autor, isbn); // falta validar regra ISBN
+                    try {
+                        Livro livro = new Livro(titulo, autor, isbn);
                         acervo.adicionaLivro(livro);
                         System.out.printf("Livro \"%s\" incluído com sucesso!%n", livro.getTitulo());
-                    }catch (IllegalArgumentException e){
+                    } catch (IllegalArgumentException | IsbnInvalidoException e) {
                         System.out.println(e.getMessage());
                     }
-
-//                    for (Livro item : acervo.getAcervoLivros().values()){
-//                        System.out.println(item);
-//                    }
-
-                    System.out.println(acervo.getAcervoLivros());
-
                     break;
                 case 2:
                     System.out.println("Opção 2");

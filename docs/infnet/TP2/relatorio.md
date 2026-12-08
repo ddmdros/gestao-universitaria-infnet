@@ -17,4 +17,10 @@ Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engen
 
 ## Rastreabilidade modelo-código
 
+Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (diagramas) e implementação (código).
+
+| ID | Descrição |
+|---|---|
+| DM01 | Optei por não inserir métodos privados no diagrama de classes para não poluir tanto o diagrama. |
+
 

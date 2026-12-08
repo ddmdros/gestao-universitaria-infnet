@@ -22,3 +22,4 @@ Fonte: [enunciado TP](../infnet/TP1/enunciado.md).
 | RN13 | Documentos válidos para criação de credenciais (D07): <br/>Estudante: atestado de matrícula/histórico escolar recente (últimos 3 meses)<br/>Professor: contracheque recente (últimos 3 meses)<br/>Funcionário: contracheque recente (últimos 3 meses)| Credenciais |
 | RN14 | A multa diária por atraso é de R$5,00. (D10)| Multa |
 | RN15 | O sistema bloqueia o empréstimo de novos exemplares quando a soma das multas não pagas do membro é igual ou superior a R$25,00 (D11) | Multa, Empréstimo |
+| RN16 | O sistema deve aceitar os dois padrões de isbn: ISBN-10 e ISBN-13. | Acervo |

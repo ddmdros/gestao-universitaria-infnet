@@ -51,6 +51,10 @@ public class Livro {
         return titulo;
     }
 
+    public String getIsbn() {
+        return isbn;
+    }
+
     @Override
     public String toString() {
         return "Livro{" +

@@ -1,4 +1,5 @@
 import exceptions.IsbnInvalidoException;
+import exceptions.LivroDuplicadoException;
 import models.Acervo;
 import models.Livro;
 
@@ -28,7 +29,7 @@ public class BibliotecaApp {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)  {
         Acervo acervo = new Acervo();
         int opcao;
 
@@ -50,7 +51,7 @@ public class BibliotecaApp {
                         Livro livro = new Livro(titulo, autor, isbn);
                         acervo.adicionaLivro(livro);
                         System.out.printf("Livro \"%s\" incluído com sucesso!%n", livro.getTitulo());
-                    } catch (IllegalArgumentException | IsbnInvalidoException e) {
+                    } catch (IllegalArgumentException | IsbnInvalidoException | LivroDuplicadoException e) {
                         System.out.println(e.getMessage());
                     }
                     break;

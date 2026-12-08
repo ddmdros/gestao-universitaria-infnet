@@ -20,6 +20,7 @@ class Livro{
 - {static} qtdLivrosCriados : long
 + Livro(titulo : String, autor : String, isbn : String)
 + getId() : String
++ getIsbn() : String
 }
 
 class ValidadorIsbn{
@@ -53,6 +54,10 @@ APOSENTADO
 
 class IsbnInvalidoException extends Exception{
 + IsbnInvalidoException(message : String)
+}
+
+class LivroDuplicadoException extends Exception{
++ LivroDuplicadoException(message : String)
 }
 
 Livro "1" <-- "0..*" Exemplar

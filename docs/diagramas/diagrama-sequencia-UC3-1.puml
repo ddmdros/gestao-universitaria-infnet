@@ -1,0 +1,35 @@
+@startuml
+actor Administrador
+participant ":BibliotecaApp" as app
+
+activate app
+Administrador -> app : informa (título, autor e isbn)
+app -> Livro : <<create>> (título, autor e isbn)
+activate Livro
+Livro -> Livro : confere campos obrigatórios
+break campo obrigatório ausente
+    Livro --> app : IllegalArgumentException
+    app --> Administrador : mostra o erro
+end
+Livro -> Livro : isbnValido(isbn)
+Livro -> ValidadorIsbn : validaIsbn10 / validaIsbn13
+activate ValidadorIsbn
+ValidadorIsbn --> Livro : boolean
+deactivate ValidadorIsbn
+break ISBN inválido
+    Livro --> app : IsbnInvalidoException
+    app --> Administrador : mostra o erro
+end
+deactivate Livro
+app -> Acervo : adicionaLivro(livro)
+activate Acervo
+Acervo -> Acervo : confere livros duplicados
+break Livro duplicado
+    Acervo --> app : LivroDuplicadoException
+    app --> Administrador : mostra o erro
+end
+deactivate Acervo
+app --> Administrador : exibe mensagem de sucesso
+deactivate app
+
+@enduml

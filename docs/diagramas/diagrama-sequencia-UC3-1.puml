@@ -3,45 +3,47 @@ actor Administrador
 participant ":MenuConsole" as app
 
 activate app
-Administrador -> app : informa (título, autor e isbn)
-create Livro
-app -> Livro : <<create>> (título, autor e isbn)
-activate Livro
-Livro -> Livro : confere campos obrigatórios
-
-break campo obrigatório ausente
-    Livro --> app : IllegalArgumentException
-    app --> Administrador : mostra o erro
+loop [até digitar 0]
+    Administrador -> app : informa (título, autor e isbn)
+    create Livro
+    app -> Livro : <<create>> (título, autor e isbn)
+    activate Livro
+    Livro -> Livro : confere campos obrigatórios
+        alt campo obrigatório ausente
+            Livro --> app : IllegalArgumentException
+    deactivate Livro
+            app --> Administrador : mostra o erro
+        else campos obrigatórios válidos
+            Livro -> ValidadorIsbn : normaliza(isbn)
+            activate ValidadorIsbn
+            ValidadorIsbn --> Livro : isbn normalizado
+            deactivate ValidadorIsbn
+            Livro -> Livro : isbnValido(isbn)
+            Livro -> ValidadorIsbn : validaIsbn10 / validaIsbn13
+            activate ValidadorIsbn
+            ValidadorIsbn --> Livro : boolean
+            deactivate ValidadorIsbn
+                alt isbn inválido
+                    Livro --> app : IsbnInvalidoException
+                    deactivate Livro
+                    app --> Administrador : mostra o erro
+                else isbn válido
+                deactivate Livro
+                    app -> Acervo : adicionaLivro(livro)
+                    activate Acervo
+                    Acervo -> Acervo : confere livros duplicados
+                        alt Livro duplicado
+                            Acervo --> app : LivroDuplicadoException
+                            app --> Administrador : mostra o erro
+                            deactivate Acervo
+                        else passa no teste
+                            app --> Administrador : exibe mensagem de sucesso
+                    deactivate Acervo
+                        end
+                end
+        end
 end
-
-Livro -> ValidadorIsbn : normaliza(isbn)
-activate ValidadorIsbn
-ValidadorIsbn --> Livro : isbn normalizado
-deactivate ValidadorIsbn
-
-Livro -> Livro : isbnValido(isbn)
-Livro -> ValidadorIsbn : validaIsbn10 / validaIsbn13
-activate ValidadorIsbn
-ValidadorIsbn --> Livro : boolean
-deactivate ValidadorIsbn
-
-break ISBN inválido
-    Livro --> app : IsbnInvalidoException
-    app --> Administrador : mostra o erro
-end
-
-deactivate Livro
-app -> Acervo : adicionaLivro(livro)
-activate Acervo
-Acervo -> Acervo : confere livros duplicados
-
-break Livro duplicado
-    Acervo --> app : LivroDuplicadoException
-    app --> Administrador : mostra o erro
-end
-
-deactivate Acervo
-app --> Administrador : exibe mensagem de sucesso
 deactivate app
+
 
 @enduml

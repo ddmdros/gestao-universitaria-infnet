@@ -54,36 +54,45 @@ public class MenuConsole {
 
     private void cadastrarLivro() {
         System.out.println("=====CADASTRO DE LIVROS====");
-        System.out.println("Digite o título do livro: ");
-        String titulo = sc.nextLine();
-        System.out.println("Digite o autor do livro: ");
-        String autor = sc.nextLine();
-        System.out.println("Digite o código ISBN do livro: ");
-        String isbn = sc.nextLine();
-
-        try {
-            Livro livro = new Livro(titulo, autor, isbn);
-            acervo.adicionaLivro(livro);
-            System.out.printf("Livro \"%s\" incluído com sucesso!%n", livro.getTitulo());
-        } catch (IllegalArgumentException | IsbnInvalidoException | LivroDuplicadoException e) {
-            System.out.println(e.getMessage());
+        while (true) {
+            System.out.println("Digite o título do livro (ou 0 para sair): ");
+            String titulo = sc.nextLine();
+            if (titulo.strip().equals("0")) {
+                return;
+            }
+            System.out.println("Digite o autor do livro: ");
+            String autor = sc.nextLine();
+            System.out.println("Digite o código ISBN do livro: ");
+            String isbn = sc.nextLine();
+            try {
+                Livro livro = new Livro(titulo, autor, isbn);
+                acervo.adicionaLivro(livro);
+                System.out.printf("Livro \"%s\" incluído com sucesso!%n", livro.getTitulo());
+            } catch (IllegalArgumentException | IsbnInvalidoException | LivroDuplicadoException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
     private void cadastrarExemplar() {
         System.out.println("=====CADASTRO DE EXEMPLAR====");
-        System.out.println("Digite o ISBN do exemplar que deseja cadastrar: ");
-        String isbn = sc.nextLine();
-        EstadoConservacao estado = leEstadoConservacao();
-        if (estado == null) {
-            System.out.println("Opção inválida.");
-            return;
-        }
-        try {
-            Exemplar exemplar = acervo.adicionaExemplar(isbn, estado);
-            System.out.printf("Exemplar nº %s cadastrado com sucesso!%n", exemplar.getCodigoPatrimonio());
-        } catch (LivroInexistenteException e) {
-            System.out.println(e.getMessage());
+        while (true){
+            System.out.println("Digite o ISBN do exemplar que deseja cadastrar (ou 0 para sair): ");
+            String isbn = sc.nextLine();
+            if(isbn.strip().equals("0")) {
+                return;
+            }
+            EstadoConservacao estado = leEstadoConservacao();
+            if (estado == null) {
+                System.out.println("Opção inválida.");
+                continue;
+            }
+            try {
+                Exemplar exemplar = acervo.adicionaExemplar(isbn, estado);
+                System.out.printf("Exemplar nº %s cadastrado com sucesso!%n", exemplar.getCodigoPatrimonio());
+            } catch (LivroInexistenteException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 

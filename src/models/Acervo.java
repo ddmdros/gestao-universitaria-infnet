@@ -2,6 +2,7 @@ package models;
 
 import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
+import utils.ValidadorIsbn;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,6 +25,7 @@ public class Acervo {
     }
 
     public Optional<Livro> getLivroDoAcervoComIsbn(String isbn){
+        isbn = ValidadorIsbn.normaliza(isbn);
         for (Livro existente : acervoLivros.values()){
             if(existente.getIsbn().equals(isbn)){
                 return Optional.of(existente);

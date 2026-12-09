@@ -26,7 +26,7 @@ public class Livro {
         if(isbn == null || isbn.isBlank()){
             throw new IllegalArgumentException("O ISBN é obrigatório");
         }
-        isbn = isbn.toUpperCase().trim().replace("-","");
+        isbn = normaliza(isbn);
         if(!isbnValido(isbn)){
             throw new IsbnInvalidoException("Código ISBN inválido. Forneça um código ISBN no formato ISBN-10 ou ISBN-13.");
         }

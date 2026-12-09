@@ -2,6 +2,10 @@ package utils;
 
 public class ValidadorIsbn {
 
+    public static String normaliza(String isbn){
+        return isbn.toUpperCase().trim().replaceAll("[\\s-]", "");
+    }
+
     /** Recebe uma String e valida se ela está em conformidade com o formato do tipo ISBN-10
      * Devolve um bool: true, se passar em todos os critérios, false se falhar em algum.
      * Critérios:

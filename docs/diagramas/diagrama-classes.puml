@@ -41,6 +41,7 @@ class Livro{
 }
 
 class ValidadorIsbn{
++ {static} normaliza(isbn : String) : String
 + {static} validaIsbn10(isbn : String) : boolean
 + {static} validaIsbn13(isbn : String) : boolean
 }
@@ -89,7 +90,7 @@ class LivroInexistenteException extends Exception{
 }
 
 Livro "1" <--> "0..*" Exemplar
-Livro ..> ValidadorIsbn : normaliza(isbn)
+Livro ..> ValidadorIsbn
 Livro "0..*" <-- "1" Acervo
 Livro ..> IsbnInvalidoException : <<throws>>
 

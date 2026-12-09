@@ -89,11 +89,12 @@ class LivroInexistenteException extends Exception{
 }
 
 Livro "1" <--> "0..*" Exemplar
-Livro ..> ValidadorIsbn
+Livro ..> ValidadorIsbn : normaliza(isbn)
 Livro "0..*" <-- "1" Acervo
 Livro ..> IsbnInvalidoException : <<throws>>
 
 Acervo ..> Exemplar : <<create>>
+Acervo ..> ValidadorIsbn
 Acervo ..> LivroDuplicadoException : <<throws>>
 Acervo ..> LivroInexistenteException : <<throws>>
 

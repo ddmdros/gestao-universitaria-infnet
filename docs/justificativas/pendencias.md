@@ -17,3 +17,4 @@
 | P14 | Definir campos obrigatórios de livro e exemplar | Aberto | Fica para o TP2 |
 | P15 | ~~Definir por qual atributo livros e exemplares serão identificados pelo sistema~~ | Resolvido | exemplares por codigoPatrimonio : String e livros com id : String |
 | P16 | Escrever casos de uso faltantes (UC04-UC08) | Aberto | Fica para o TP2 |
+| P17 | No UC03.1 do TP1, 2a2 e 4a1 voltam ao passo 1, e o programa volta ao menu. | Aberto | | 

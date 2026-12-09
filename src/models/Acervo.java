@@ -34,12 +34,12 @@ public class Acervo {
         return Optional.empty();
     }
 
-    public Exemplar adicionaExemplar(String isbn, EstadoConservacao estado)
+    public Exemplar adicionaExemplar(String isbn, EstadoConservacao estadoConservacao)
             throws LivroInexistenteException {
         Livro livro = retornaLivroDoAcervoComIsbn(isbn)
                 .orElseThrow(() -> new LivroInexistenteException(
                         "O código ISBN informado não corresponde a nenhum livro do acervo."));
-        Exemplar exemplar = new Exemplar(livro, estado);
+        Exemplar exemplar = new Exemplar(livro, estadoConservacao);
         livro.adicionaExemplar(exemplar);
         return exemplar;
     }

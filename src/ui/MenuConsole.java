@@ -82,13 +82,13 @@ public class MenuConsole {
             if(isbn.strip().equals("0")) {
                 return;
             }
-            EstadoConservacao estado = leEstadoConservacao();
-            if (estado == null) {
+            EstadoConservacao estadoConservacao = leEstadoConservacao();
+            if (estadoConservacao == null) {
                 System.out.println("Opção inválida.");
                 continue;
             }
             try {
-                Exemplar exemplar = acervo.adicionaExemplar(isbn, estado);
+                Exemplar exemplar = acervo.adicionaExemplar(isbn, estadoConservacao);
                 System.out.printf("Exemplar nº %s cadastrado com sucesso!%n", exemplar.getCodigoPatrimonio());
             } catch (LivroInexistenteException e) {
                 System.out.println(e.getMessage());

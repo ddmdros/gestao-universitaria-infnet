@@ -24,7 +24,7 @@ public class Acervo {
         return Map.copyOf(acervoLivros);
     }
 
-    public Optional<Livro> getLivroDoAcervoComIsbn(String isbn){
+    public Optional<Livro> retornaLivroDoAcervoComIsbn(String isbn){
         isbn = ValidadorIsbn.normaliza(isbn);
         for (Livro existente : acervoLivros.values()){
             if(existente.getIsbn().equals(isbn)){
@@ -36,7 +36,7 @@ public class Acervo {
 
     public Exemplar adicionaExemplar(String isbn, EstadoConservacao estado)
             throws LivroInexistenteException {
-        Livro livro = getLivroDoAcervoComIsbn(isbn)
+        Livro livro = retornaLivroDoAcervoComIsbn(isbn)
                 .orElseThrow(() -> new LivroInexistenteException(
                         "O código ISBN informado não corresponde a nenhum livro do acervo."));
         Exemplar exemplar = new Exemplar(livro, estado);

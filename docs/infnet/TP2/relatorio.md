@@ -25,6 +25,6 @@ Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (d
 | DM02 | ISBN-10 e ISBN-13 do mesmo livro passam como dois. É um problema conhecido. O sistema aceita as duplicatas. Minha ideia de solução definitiva é converter ISBN-10 em ISBN-13 direto no construtor e padronizar tudo como ISBN-13, mas isso foge do escopo do TP2.|
 | DM03 | Não incluí o BibliotecaApp no diagrama de classes para fins de economia de espaço. |
 | DM04 | Omiti as setas de três exceções que o MenuConsole captura, pois isso poluiria muito o diagrama de classes. |
-| DM05 | Omiti atributos `final` e os métodos `toString()` dos diagramas. |
+| DM05 | Omiti o modificador `final` dos atributos e os métodos `toString()` dos diagramas de classes. |
 
 

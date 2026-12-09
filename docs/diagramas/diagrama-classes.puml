@@ -30,10 +30,12 @@ class Livro{
 - titulo : String
 - autor : String
 - isbn : String
-- exemplares : List<Exemplar>
+- qtdExemplaresCriados : long
 - {static} qtdLivrosCriados : long
+- exemplares : List<Exemplar>
 + Livro(titulo : String, autor : String, isbn : String)
 + adicionaExemplar(exemplar : Exemplar) : void
++ geraProximoNumeroExemplar() : long
 + getId() : String
 + getIsbn() : String
 + getTitulo() : String
@@ -51,7 +53,6 @@ class Exemplar{
 - estadoConservacao : EstadoConservacao
 - emprestado : boolean
 - livro : Livro
-- {static} qtdExemplaresCriados : long
 + Exemplar(livro : Livro, estadoConservacao : EstadoConservacao)
 + getCodigoPatrimonio() : String
 }
@@ -89,7 +90,8 @@ class LivroInexistenteException extends Exception{
 + LivroInexistenteException(message : String)
 }
 
-Livro "1" <--> "0..*" Exemplar
+Livro "1" *-- "0..*" Exemplar
+
 Livro ..> ValidadorIsbn
 Livro "0..*" <-- "1" Acervo
 Livro ..> IsbnInvalidoException : <<throws>>

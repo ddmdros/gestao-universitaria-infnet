@@ -6,9 +6,9 @@ public class Exemplar {
     private boolean emprestado;
     private Livro livro;
 
-    public Exemplar(Livro livro, String codigoDePatrimonio, EstadoConservacao estadoConservacao ){
+    public Exemplar(Livro livro, EstadoConservacao estadoConservacao ){
         this.livro = livro;
-        this.codigoPatrimonio = codigoDePatrimonio;
+//        this.codigoPatrimonio = codigoDePatrimonio;
         this.estadoConservacao = estadoConservacao;
     }
 

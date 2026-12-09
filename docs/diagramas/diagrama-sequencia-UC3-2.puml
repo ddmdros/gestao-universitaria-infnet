@@ -1,0 +1,8 @@
+@startuml
+actor Administrador
+participant ":BibliotecaApp" as app
+
+activate app
+Administrador -> app : informa(isbn, códigoConservacao)
+
+@enduml

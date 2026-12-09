@@ -1,9 +1,12 @@
 import exceptions.IsbnInvalidoException;
 import exceptions.LivroDuplicadoException;
+import exceptions.LivroInexistenteException;
 import models.Acervo;
+import models.EstadoConservacao;
+import models.Exemplar;
 import models.Livro;
 
-import java.util.Map;
+import java.util.Optional;
 import java.util.Scanner;
 
 public class BibliotecaApp {
@@ -13,7 +16,7 @@ public class BibliotecaApp {
     public static void exibeMenu() {
         System.out.println("\n*** MENU ***");
         System.out.println("1. Cadastrar livro");
-        System.out.println("2. Opção 2");
+        System.out.println("2. Cadastrar exemplar");
         System.out.println("3. Opção 3");
         System.out.println("0. Sair\n");
     }
@@ -29,7 +32,7 @@ public class BibliotecaApp {
         }
     }
 
-    public static void main(String[] args)  {
+    public static void main(String[] args) throws LivroInexistenteException {
         Acervo acervo = new Acervo();
         int opcao;
 
@@ -56,7 +59,37 @@ public class BibliotecaApp {
                     }
                     break;
                 case 2:
-                    System.out.println("Opção 2");
+                    System.out.println("=====CADASTRO DE EXEMPLAR====");
+                    System.out.println("Digite o ISBN do exemplar que deseja cadastrar: ");
+                    isbn = sc.nextLine();
+                    Optional<Livro> resultado = acervo.getLivroDoAcervoComISBN(isbn);
+                    if(resultado.isEmpty()){
+                        throw new LivroInexistenteException("O código ISBN informado não corresponde a nenhum livro do acervo.");
+                    }
+                    Livro livro = resultado.get();
+                    System.out.println("Selecione o estado de conservação: 1 CONSERVADO\n2 DANIFICADO\n3 EM REPARO\n4 APOSENTADO");
+                    int estadoConservacaoInt = sc.nextInt();
+                    EstadoConservacao estadoConservacao = null;
+                    switch (estadoConservacaoInt){
+                        case 1:
+                            estadoConservacao = EstadoConservacao.CONSERVADO;
+                            break;
+                        case 2:
+                            estadoConservacao = EstadoConservacao.DANIFICADO;
+                            break;
+                        case 3:
+                            estadoConservacao = EstadoConservacao.EM_REPARO;
+                            break;
+                        case 4:
+                            estadoConservacao = EstadoConservacao.APOSENTADO;
+                            break;
+                        default:
+                            System.out.println("Opção inválida.");
+                            break;
+                    }
+                    if(estadoConservacao != null){
+                        Exemplar exemplar = new Exemplar(livro, estadoConservacao);
+                    }
 
                     break;
                 case 3:

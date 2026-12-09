@@ -3,6 +3,7 @@
 
 .claude/settings.local.json
 
+todo-helper.md
 *.class
 out/
 target/

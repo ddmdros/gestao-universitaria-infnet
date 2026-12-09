@@ -2,6 +2,9 @@ package models;
 
 import exceptions.IsbnInvalidoException;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static utils.ValidadorIsbn.*;
 
 public class Livro {
@@ -9,6 +12,7 @@ public class Livro {
     private String titulo;
     private String autor;
     private String isbn;
+    private final List<Exemplar> exemplares = new ArrayList<>();
 
     private static long qtdLivrosCriados;
 
@@ -43,6 +47,10 @@ public class Livro {
         };
     }
 
+    public void adicionaExemplar(Exemplar exemplar){
+        exemplares.add(exemplar);
+    }
+
     public String getId() {
         return id;
     }
@@ -53,6 +61,10 @@ public class Livro {
 
     public String getIsbn() {
         return isbn;
+    }
+
+    public List<Exemplar> getExemplares() {
+        return List.copyOf(exemplares);
     }
 
     @Override

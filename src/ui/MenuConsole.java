@@ -74,15 +74,14 @@ public class MenuConsole {
         System.out.println("=====CADASTRO DE EXEMPLAR====");
         System.out.println("Digite o ISBN do exemplar que deseja cadastrar: ");
         String isbn = sc.nextLine();
+        EstadoConservacao estado = leEstadoConservacao();
+        if (estado == null) {
+            System.out.println("Opção inválida.");
+            return;
+        }
         try {
-            Livro livro = acervo.getLivroDoAcervoComISBN(isbn)
-                    .orElseThrow(() -> new LivroInexistenteException("O código ISBN informado não corresponde a nenhum livro do acervo."));
-            EstadoConservacao estado = leEstadoConservacao();
-            if (estado == null) {
-                System.out.println("Opção inválida.");
-                return;
-            }
-            Exemplar exemplar = new Exemplar(livro, estado);
+            Exemplar exemplar = acervo.adicionaExemplar(isbn, estado);
+            System.out.printf("Exemplar nº %s cadastrado com sucesso!%n", exemplar.getCodigoPatrimonio());
         } catch (LivroInexistenteException e) {
             System.out.println(e.getMessage());
         }

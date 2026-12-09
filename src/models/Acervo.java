@@ -1,6 +1,8 @@
 package models;
 
 import exceptions.LivroDuplicadoException;
+import exceptions.LivroInexistenteException;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -28,5 +30,15 @@ public class Acervo {
             }
         }
         return Optional.empty();
+    }
+
+    public Exemplar adicionaExemplar(String isbn, EstadoConservacao estado)
+            throws LivroInexistenteException {
+        Livro livro = getLivroDoAcervoComISBN(isbn)
+                .orElseThrow(() -> new LivroInexistenteException(
+                        "O código ISBN informado não corresponde a nenhum livro do acervo."));
+        Exemplar exemplar = new Exemplar(livro, estado);
+        livro.adicionaExemplar(exemplar);
+        return exemplar;
     }
 }

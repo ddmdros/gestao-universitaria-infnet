@@ -23,7 +23,7 @@ public class Acervo {
         return Map.copyOf(acervoLivros);
     }
 
-    public Optional<Livro> getLivroDoAcervoComISBN(String isbn){
+    public Optional<Livro> getLivroDoAcervoComIsbn(String isbn){
         for (Livro existente : acervoLivros.values()){
             if(existente.getIsbn().equals(isbn)){
                 return Optional.of(existente);
@@ -34,7 +34,7 @@ public class Acervo {
 
     public Exemplar adicionaExemplar(String isbn, EstadoConservacao estado)
             throws LivroInexistenteException {
-        Livro livro = getLivroDoAcervoComISBN(isbn)
+        Livro livro = getLivroDoAcervoComIsbn(isbn)
                 .orElseThrow(() -> new LivroInexistenteException(
                         "O código ISBN informado não corresponde a nenhum livro do acervo."));
         Exemplar exemplar = new Exemplar(livro, estado);

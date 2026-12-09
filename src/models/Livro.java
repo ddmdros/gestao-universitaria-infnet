@@ -14,6 +14,7 @@ public class Livro {
     private String isbn;
     private final List<Exemplar> exemplares = new ArrayList<>();
 
+    private long qtdExemplaresCriados;
     private static long qtdLivrosCriados;
 
     public Livro(String titulo, String autor, String isbn) throws IsbnInvalidoException {
@@ -49,6 +50,10 @@ public class Livro {
 
     public void adicionaExemplar(Exemplar exemplar){
         exemplares.add(exemplar);
+    }
+
+    public long geraProximoNumeroExemplar() {
+        return ++qtdExemplaresCriados;
     }
 
     public String getId() {

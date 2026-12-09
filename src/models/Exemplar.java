@@ -6,13 +6,10 @@ public class Exemplar {
     private boolean emprestado;
     private Livro livro;
 
-    private static long qtdExemplaresCriados;
-
     public Exemplar(Livro livro, EstadoConservacao estadoConservacao ){
         this.livro = livro;
         this.estadoConservacao = estadoConservacao;
-        qtdExemplaresCriados++;
-        this.codigoPatrimonio = livro.getId() + "-" + qtdExemplaresCriados;
+        this.codigoPatrimonio = livro.getId() + "-" + livro.geraProximoNumeroExemplar();
     }
 
     public String getCodigoPatrimonio() {

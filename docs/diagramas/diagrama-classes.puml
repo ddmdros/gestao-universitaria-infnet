@@ -1,47 +1,67 @@
 @startuml
 !pragma layout smetana
+
+class MenuConsole{
+- {static} sc : Scanner
+- acervo : Acervo
+
++ MenuConsole(acervo : Acervo)
++ executa() : void
++ {static} exibeMenu() : void
++ {static} registraOpcao() : int
+}
 abstract class Usuario{
 - nome : String
 - matricula : String
++ Usuario(nome : String, matricula : String)
 }
 
 class Membro extends Usuario{
 - tipoMembro : TipoMembro
++ Membro(nome : String, matricula : String, tipoMembro : TipoMembro)
 }
 
 class Administrador extends Usuario{
++ Administrador(nome : String, matricula : String)
 }
 
 class Livro{
 - id : String
 - titulo : String
 - autor : String
-- isbn: String
+- isbn : String
+- exemplares : List<Exemplar>
 - {static} qtdLivrosCriados : long
 + Livro(titulo : String, autor : String, isbn : String)
++ adicionaExemplar(exemplar : Exemplar) : void
 + getId() : String
 + getIsbn() : String
 + getTitulo() : String
++ getExemplares() : List<Exemplar>
 }
 
 class ValidadorIsbn{
-+ {static} validaIsbn10 (String isbn): boolean
-+ {static} validaIsbn13 (String isbn) : boolean
++ {static} validaIsbn10(isbn : String) : boolean
++ {static} validaIsbn13(isbn : String) : boolean
 }
 
 class Exemplar{
 - codigoPatrimonio : String
 - estadoConservacao : EstadoConservacao
 - emprestado : boolean
-+ Exemplar(livro : Livro, codigoPatrimonio : String, estadoConservacao : EstadoConservacao)
+- livro : Livro
+- {static} qtdExemplaresCriados : long
++ Exemplar(livro : Livro, estadoConservacao : EstadoConservacao)
++ getCodigoPatrimonio() : String
 }
 
 class Acervo{
 - acervoLivros : Map<String, Livro>
 + adicionaLivro(livro : Livro) : void
 + getAcervoLivros() : Map<String, Livro>
++ getLivroDoAcervoComIsbn(isbn : String) : Optional<Livro>
++ adicionaExemplar(isbn : String, estado : EstadoConservacao) : Exemplar
 }
-
 
 enum TipoMembro{
 FUNCIONARIO
@@ -64,8 +84,25 @@ class LivroDuplicadoException extends Exception{
 + LivroDuplicadoException(message : String)
 }
 
-Livro "1" <-- "0..*" Exemplar
+class LivroInexistenteException extends Exception{
++ LivroInexistenteException(message : String)
+}
+
+Livro "1" <--> "0..*" Exemplar
 Livro ..> ValidadorIsbn
 Livro "0..*" <-- "1" Acervo
+Livro ..> IsbnInvalidoException : <<throws>>
 
+Acervo ..> Exemplar : <<create>>
+Acervo ..> LivroDuplicadoException : <<throws>>
+Acervo ..> LivroInexistenteException : <<throws>>
+
+MenuConsole --> Acervo
+MenuConsole ..> Livro : <<create>>
+MenuConsole ..> Exemplar
+MenuConsole ..> EstadoConservacao
+
+Exemplar --> EstadoConservacao
+
+Membro --> TipoMembro
 @enduml

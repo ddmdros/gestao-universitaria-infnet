@@ -1,8 +1,45 @@
 @startuml
 actor Administrador
-participant ":BibliotecaApp" as app
+participant ":MenuConsole" as app
+participant ":Acervo" as Acervo
+participant ":Livro" as Livro
 
 activate app
-Administrador -> app : informa(isbn, códigoConservacao)
+loop até digitar 0
+    Administrador -> app : informa(isbn)
+    Administrador -> app : informa(opcao)
+    app -> app : leEstadoConservacao()
+    activate app
+    return estadoConservacao
+    alt estadoConservacao == null
+        app --> Administrador : mostra o erro
+        else opção válida
+            app -> Acervo : adicionaExemplar(isbn, estadoConservacao)
+            activate Acervo
+            Acervo -> Acervo : retornaLivroDoAcervoComIsbn(isbn)
+            alt livro inexistente
+                Acervo --> app : LivroInexistenteException
+                deactivate Acervo
+                app --> Administrador : mostra o erro
+                else livro encontrado
+                    activate Acervo
+                    create Exemplar
+                    Acervo -> Exemplar : <<create>> (livro, estadoConservacao)
+                    activate Exemplar
+                    Exemplar -> Livro : geraProximoNumeroExemplar()
+                    activate Livro
+                    deactivate Livro
+                    deactivate Exemplar
+                    Acervo -> Livro : adicionaExemplar(exemplar)
+                    activate Livro
+                    deactivate Livro
+                    Acervo --> app : exemplar
+                    deactivate Acervo
+                    app --> Administrador : exibe mensagem de sucesso
+            end
+    end
+end
+deactivate app
+
 
 @enduml

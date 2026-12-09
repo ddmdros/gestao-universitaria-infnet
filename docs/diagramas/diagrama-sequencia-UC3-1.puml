@@ -3,7 +3,7 @@ actor Administrador
 participant ":MenuConsole" as app
 
 activate app
-loop [até digitar 0]
+loop até digitar 0
     Administrador -> app : informa (título, autor e isbn)
     create Livro
     app -> Livro : <<create>> (título, autor e isbn)

@@ -90,13 +90,13 @@ package ui{
 
 package utils{
     class ValidadorIsbn{
-    + {static} normaliza(isbn : String) : String
-    + {static} validaIsbn10(isbn : String) : boolean
-    + {static} validaIsbn13(isbn : String) : boolean
+        + {static} normaliza(isbn : String) : String
+        + {static} validaIsbn10(isbn : String) : boolean
+        + {static} validaIsbn13(isbn : String) : boolean
     }
 
-    class DadosMock{
-
+    class GeradorDadosSinteticos{
+        + {static} populaAcervo(acervo : Acervo) : void
     }
 }
 

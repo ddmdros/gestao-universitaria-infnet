@@ -1,22 +1,23 @@
 package ui;
 
 import exceptions.IsbnInvalidoException;
-import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
 import models.*;
 
 public class MenuConsole {
     private final EntradaConsole entradaConsole;
     private final AcervoConsole acervoConsole;
+    private final DadosSinteticosConsole dadosSinteticosConsole;
     private final Acervo acervo;
 
     public MenuConsole(EntradaConsole entradaConsole, Acervo acervo) {
         this.entradaConsole = entradaConsole;
         this.acervo = acervo;
         this.acervoConsole = new AcervoConsole(entradaConsole, acervo);
+        this.dadosSinteticosConsole = new DadosSinteticosConsole(entradaConsole, acervo);
     }
 
-    public void executa() throws LivroInexistenteException, IsbnInvalidoException, LivroDuplicadoException {
+    public void executa() throws LivroInexistenteException, IsbnInvalidoException {
         int opcao;
         do {
             exibeMenu();
@@ -31,7 +32,8 @@ public class MenuConsole {
 //                case 7 -> removerLivro();
 //                case 8 -> removerExemplar();
 //                case 9 -> realizarEmprestimo();
-//                case 10 -> gerarDadosSinteticos();
+                case 10 -> dadosSinteticosConsole.gerarDadosSinteticos();
+                case 11 -> acervoConsole.imprimeAcervo(acervo);
                 case 0 -> System.out.println("Encerrando o programa...");
                 default -> System.out.println("Opção inválida. Tente novamente.");
             }
@@ -50,19 +52,8 @@ public class MenuConsole {
         System.out.println("8. Remover exemplar [NÃO IMPLEMENTADO]");
         System.out.println("9. Realizar empréstimo [NÃO IMPLEMENTADO]");
         System.out.println("10. Gerar dados sintéticos");
+        System.out.println("11. Imprimir acervo");
         System.out.println("0. Sair\n");
     }
-
-//    private void gerarDadosSinteticos() throws LivroInexistenteException, IsbnInvalidoException, LivroDuplicadoException {
-//        GeradorDadosSinteticos.populaAcervo(acervo);
-//
-//    }
-
-
-
-//    private void criarCredenciais(){
-//
-//
-//    }
 
 }

@@ -15,7 +15,6 @@ public class AcervoConsole {
     public AcervoConsole(EntradaConsole entradaConsole, Acervo acervo) {
         this.entradaConsole = entradaConsole;
         this.acervo = acervo;
-
     }
     public void cadastrarLivro() {
         System.out.println("=====CADASTRO DE LIVROS====");
@@ -66,5 +65,21 @@ public class AcervoConsole {
             case 4 -> EstadoConservacao.APOSENTADO;
             default -> null;
         };
+    }
+
+    public void imprimeAcervo(Acervo acervo){
+        if(!acervo.getAcervoLivros().isEmpty()){
+            System.out.println("=======LIVROS======");
+            for (Livro existente : acervo.getAcervoLivros().values()){
+                System.out.println(existente);
+            }
+            System.out.println("=======EXEMPLARES=======");
+            for (Livro existente : acervo.getAcervoLivros().values()){
+                existente.getExemplares().forEach(System.out::println);
+            }
+        } else{
+            System.out.println("O acervo está vazio. Inclua livros e/ou exemplares primeiro.");
+        }
+
     }
 }

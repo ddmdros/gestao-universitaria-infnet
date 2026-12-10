@@ -2,7 +2,6 @@ import exceptions.IsbnInvalidoException;
 import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
 import models.Acervo;
-import models.CadastroUsuario;
 import ui.EntradaConsole;
 import ui.MenuConsole;
 
@@ -17,6 +16,5 @@ public class BibliotecaApp {
             Acervo acervo = new Acervo();
             new MenuConsole(entradaConsole, acervo).executa();
         }
-
     }
 }

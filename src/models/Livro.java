@@ -1,7 +1,6 @@
 package models;
 
 import exceptions.IsbnInvalidoException;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,7 +39,6 @@ public class Livro {
     }
 
     private static boolean isbnValido(String isbn){
-
         return switch (isbn.length()) {
             case 10 -> validaIsbn10(isbn);
             case 13 -> validaIsbn13(isbn);
@@ -74,11 +72,12 @@ public class Livro {
 
     @Override
     public String toString() {
-        return "Livro{" +
+        return "Livro:" +
                 "id='" + id + '\'' +
                 ", titulo='" + titulo + '\'' +
                 ", autor='" + autor + '\'' +
                 ", isbn='" + isbn + '\'' +
-                '}';
+                ", qtdExemplaresCriados=" + qtdExemplaresCriados
+                ;
     }
 }

@@ -18,9 +18,9 @@ package models{
     - titulo : String
     - autor : String
     - isbn : String
+    - exemplares : List<Exemplar>
     - qtdExemplaresCriados : long
     - {static} qtdLivrosCriados : long
-    - exemplares : List<Exemplar>
     + adicionaExemplar(exemplar : Exemplar) : void
     + geraProximoNumeroExemplar() : long
     }
@@ -36,7 +36,11 @@ package models{
     - acervoLivros : Map<String, Livro>
     + retornaLivroDoAcervoComIsbn(isbn : String) : Optional<Livro>
     + adicionaLivro(livro : Livro) : void
-    + adicionaExemplar(isbn : String, estado : EstadoConservacao) : Exemplar
+    + adicionaExemplar(isbn : String, estadoConservacao : EstadoConservacao) : Exemplar
+    }
+
+    class CadastroUsuario{
+
     }
 
     enum TipoMembro{
@@ -55,11 +59,32 @@ package models{
 
 package ui{
     class MenuConsole{
-    - {static} sc : Scanner
-    - acervo : Acervo
-    + executa() : void
-    + {static} exibeMenu() : void
-    + {static} registraOpcao() : int
+        - entradaConsole : EntradaConsole
+        - acervoConsole AcervoConsole
+        - dadosSinteticosConsole : DadosSinteticosConsole
+        - acervo : Acervo
+        + executa() : void
+        + {static} exibeMenu() : void
+    }
+
+    class EntradaConsole{
+        - sc : Scanner
+        + leLinha(pergunta String) : String
+        + leOpcao() : int
+    }
+
+    class DadosSinteticosConsole{
+        - entradaConsole : EntradaConsole
+        - acervo : Acervo
+        + gerarDadosSinteticos() : void
+    }
+
+    class AcervoConsole{
+        - entradaConsole : EntradaConsole
+        - acervo : Acervo
+        + cadastrarLivrio() : void
+        + cadastrarExemplar() : void
+        + imprimeAcervo(acervo Acervo) : void
     }
 }
 
@@ -68,6 +93,10 @@ package utils{
     + {static} normaliza(isbn : String) : String
     + {static} validaIsbn10(isbn : String) : boolean
     + {static} validaIsbn13(isbn : String) : boolean
+    }
+
+    class DadosMock{
+
     }
 }
 
@@ -79,6 +108,15 @@ package exceptions{
     }
 
     class LivroInexistenteException extends Exception{
+    }
+
+    class UsuarioDuplicadoException{
+    }
+
+    class CredenciaisInvalidasException{
+    }
+
+    class AutenticacaoException{
     }
 }
 

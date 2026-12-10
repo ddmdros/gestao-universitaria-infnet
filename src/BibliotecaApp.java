@@ -1,5 +1,4 @@
 import exceptions.IsbnInvalidoException;
-import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
 import models.Acervo;
 import ui.EntradaConsole;
@@ -9,7 +8,7 @@ import java.util.Scanner;
 
 public class BibliotecaApp {
 
-    public static void main(String[] args) throws LivroInexistenteException, IsbnInvalidoException, LivroDuplicadoException {
+    public static void main(String[] args) throws LivroInexistenteException, IsbnInvalidoException {
 
         try (Scanner sc = new Scanner(System.in)) {
             EntradaConsole entradaConsole = new EntradaConsole(sc);

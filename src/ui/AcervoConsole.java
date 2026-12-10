@@ -66,7 +66,6 @@ public class AcervoConsole {
             default -> null;
         };
     }
-
     public void imprimeAcervo(Acervo acervo){
         if(!acervo.getAcervoLivros().isEmpty()){
             System.out.println("=======LIVROS======");

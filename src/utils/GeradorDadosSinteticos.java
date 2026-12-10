@@ -3,9 +3,7 @@ package utils;
 import exceptions.IsbnInvalidoException;
 import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
-import models.Acervo;
-import models.EstadoConservacao;
-import models.Livro;
+import models.*;
 
 public class GeradorDadosSinteticos {
 

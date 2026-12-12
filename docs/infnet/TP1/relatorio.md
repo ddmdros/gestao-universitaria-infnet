@@ -175,7 +175,7 @@ Fonte: [enunciado TP](enunciado.md).
 
 O diagrama abaixo ilustra os principais casos de uso:
 
-![diagrama-casos-de-uso](../../diagramas/diagramas-casos-de-uso.png)
+![diagrama-casos-de-uso](../../diagramas/images/diagramas-casos-de-uso.png)
 
 ### Índice
 

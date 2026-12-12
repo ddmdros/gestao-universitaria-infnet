@@ -1,5 +1,6 @@
 @startuml
-
+left to right direction
+skinparam dpi 200
 package models{
     abstract class Usuario{
         - nome : String

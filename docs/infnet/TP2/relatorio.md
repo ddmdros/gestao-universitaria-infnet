@@ -12,8 +12,15 @@ Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engen
 
 ## Diagramas
 
-### Diagramas de classes
-### Diagramas de sequência e comunicação
+### Diagrama de classes
+
+![Diagrama de classes](../../diagramas/images/diagrama-classes.png)
+### Diagramas de sequência 
+
+#### UC03-1
+![Imagem diagrama de sequência do caso de uso 03-1](../../diagramas/images/diagrama-sequencia-UC03-1.png)
+
+#### UC03-2
 
 ## Rastreabilidade modelo-código
 

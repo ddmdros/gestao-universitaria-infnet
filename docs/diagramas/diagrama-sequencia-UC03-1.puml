@@ -1,6 +1,8 @@
 @startuml
 actor Administrador
-participant ":MenuConsole" as app
+participant ":AcervoConsole" as app
+participant ":Livro" as Livro
+participant ":Acervo" as Acervo
 
 activate app
 loop até digitar 0
@@ -15,6 +17,7 @@ loop até digitar 0
             app --> Administrador : mostra o erro
         else campos obrigatórios válidos
             Livro -> ValidadorIsbn : normaliza(isbn)
+            activate Livro
             activate ValidadorIsbn
             ValidadorIsbn --> Livro : isbn normalizado
             deactivate ValidadorIsbn
@@ -28,17 +31,21 @@ loop até digitar 0
                     deactivate Livro
                     app --> Administrador : mostra o erro
                 else isbn válido
-                deactivate Livro
+                    activate Livro
+                    Livro --> app : livro
+                    deactivate Livro
                     app -> Acervo : adicionaLivro(livro)
                     activate Acervo
                     Acervo -> Acervo : confere livros duplicados
                         alt Livro duplicado
                             Acervo --> app : LivroDuplicadoException
-                            app --> Administrador : mostra o erro
                             deactivate Acervo
+                            app --> Administrador : mostra o erro
                         else passa no teste
+                            activate Acervo
+                            Acervo --> app
+                            deactivate Acervo
                             app --> Administrador : exibe mensagem de sucesso
-                    deactivate Acervo
                         end
                 end
         end

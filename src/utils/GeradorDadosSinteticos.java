@@ -22,4 +22,20 @@ public class GeradorDadosSinteticos {
         acervo.adicionaExemplar("9000000106", EstadoConservacao.EM_REPARO);
         acervo.adicionaExemplar("9000000106", EstadoConservacao.APOSENTADO);
     }
+
+    public static void testeCriaUsuarios(){
+        Usuario aluno = new Membro("nome do aluno", "matricula do aluno", TipoMembro.ALUNO);
+        Usuario funcionario = new Membro("nome do funcionario", "matricula do funcionario", TipoMembro.FUNCIONARIO);
+        Usuario professor = new Membro ("nome do professor", "matricula do professor", TipoMembro.PROFESSOR);
+        Usuario administrador = new Administrador("nome do adm", "matricula do adm");
+
+        System.out.println(aluno);
+        System.out.println(funcionario);
+        System.out.println(professor);
+        System.out.println(administrador);
+    }
+
+    public static void main(String[] args) {
+        testeCriaUsuarios();
+    }
 }

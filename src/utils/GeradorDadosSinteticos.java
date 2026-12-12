@@ -24,15 +24,22 @@ public class GeradorDadosSinteticos {
     }
 
     public static void testeCriaUsuarios(){
-        Usuario aluno = new Membro("nome do aluno", "matricula do aluno", TipoMembro.ALUNO);
-        Usuario funcionario = new Membro("nome do funcionario", "matricula do funcionario", TipoMembro.FUNCIONARIO);
-        Usuario professor = new Membro ("nome do professor", "matricula do professor", TipoMembro.PROFESSOR);
-        Usuario administrador = new Administrador("nome do adm", "matricula do adm");
+        Cadastro cadastro = new Cadastro();
 
-        System.out.println(aluno);
-        System.out.println(funcionario);
-        System.out.println(professor);
-        System.out.println(administrador);
+        Membro aluno = new Membro("nome do aluno", "matricula do aluno", TipoMembro.ALUNO);
+        Membro funcionario = new Membro("nome do funcionario", "matricula do funcionario", TipoMembro.FUNCIONARIO);
+        Membro professor = new Membro ("nome do professor", "matricula do professor", TipoMembro.PROFESSOR);
+        Administrador admTeste = new Administrador("nome do adm", "matricula do adm");
+
+        admTeste.cadastraMembro(cadastro, aluno);
+        admTeste.cadastraMembro(cadastro, funcionario);
+        admTeste.cadastraMembro(cadastro, professor);
+
+        var cadastroMembros = cadastro.getCadastroMembros();
+
+        for(Membro membro : cadastroMembros.values()){
+            System.out.println(membro);
+        }
     }
 
     public static void main(String[] args) {

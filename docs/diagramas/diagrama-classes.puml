@@ -2,17 +2,19 @@
 
 package models{
     abstract class Usuario{
-    - nome : String
-    - matricula : String
+        - nome : String
+        - matricula : String
+        + toString() : String
     }
 
     class Membro extends Usuario{
-    - tipoMembro : TipoMembro
+        - tipoMembro : TipoMembro
+        + toString() : String
     }
 
-
     class Administrador extends Usuario{
-    + cadastraMembro(membro : Membro) : void
+        + cadastraMembro(cadastro : Cadastro, membro : Membro) : void
+        + toString() : String
     }
 
     class Livro{
@@ -41,9 +43,13 @@ package models{
     + adicionaExemplar(isbn : String, estadoConservacao : EstadoConservacao) : Exemplar
     }
 
-    class CadastroUsuario{
-
+    class Cadastro{
+        - cadastroMembros : Map<String, Membro>
+        ~ adicionaMembro(membro : Membro) : void
     }
+
+    Cadastro "1" --> "0..*" Membro
+    Administrador ..> Cadastro
 
     enum TipoMembro{
     FUNCIONARIO
@@ -62,7 +68,7 @@ package models{
 package ui{
     class MenuConsole{
         - entradaConsole : EntradaConsole
-        - acervoConsole AcervoConsole
+        - acervoConsole : AcervoConsole
         - dadosSinteticosConsole : DadosSinteticosConsole
         - acervo : Acervo
         + executa() : void
@@ -71,7 +77,7 @@ package ui{
 
     class EntradaConsole{
         - sc : Scanner
-        + leLinha(pergunta String) : String
+        + leLinha(pergunta : String) : String
         + leOpcao() : int
     }
 
@@ -84,9 +90,9 @@ package ui{
     class AcervoConsole{
         - entradaConsole : EntradaConsole
         - acervo : Acervo
-        + cadastrarLivrio() : void
+        + cadastrarLivro() : void
         + cadastrarExemplar() : void
-        + imprimeAcervo(acervo Acervo) : void
+        + imprimeAcervo(acervo : Acervo) : void
     }
 }
 
@@ -99,6 +105,7 @@ package utils{
 
     class GeradorDadosSinteticos{
         + {static} populaAcervo(acervo : Acervo) : void
+
     }
 }
 
@@ -112,13 +119,13 @@ package exceptions{
     class LivroInexistenteException extends Exception{
     }
 
-    class UsuarioDuplicadoException{
+    class UsuarioDuplicadoException extends Exception{
     }
 
-    class CredenciaisInvalidasException{
+    class CredenciaisInvalidasException extends Exception{
     }
 
-    class AutenticacaoException{
+    class AutenticacaoException extends Exception{
     }
 }
 
@@ -129,10 +136,10 @@ Livro "0..*" <-- "1" Acervo
 Acervo ..> Exemplar : <<create>>
 'Acervo ..> ValidadorIsbn
 
-'MenuConsole --> Acervo
-'MenuConsole ..> Livro : <<create>>
+MenuConsole --> EntradaConsole
+MenuConsole --> Acervo
+MenuConsole *-- AcervoConsole
+MenuConsole *-- DadosSinteticosConsole
 
-Exemplar "1" *-- "1" EstadoConservacao
-Membro "1" *-- "1" TipoMembro
 
 @enduml

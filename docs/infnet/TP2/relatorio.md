@@ -11,17 +11,41 @@ Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engen
 
 
 ## Diagramas
-
 ### Diagrama de classes
 
-![Diagrama de classes](../../diagramas/images/diagrama-classes.png)
-### Diagramas de sequência 
+#### Visão geral
+
+![Diagrama de classes: visão geral](../../diagramas/images/diagrama-classes.png)
+
+#### Acervo
+
+![Diagrama de classes: acervo](../../diagramas/images/classes-acervo.png)
+
+#### Usuários
+
+![Diagrama de classes: usuários](../../diagramas/images/classes-usuarios.png)
+
+#### Interface (ui)
+
+![Diagrama de classes: ui](../../diagramas/images/classes-ui.png)
+
+#### Utilitários (utils)
+
+![Diagrama de classes: utils](../../diagramas/images/classes-utils.png)
+
+#### Exceções (exceptions)
+
+![Diagrama de classes: exceptions](../../diagramas/images/classes-exceptions.png)
+
+### Diagramas de sequência
 
 #### UC03-1
-![Imagem diagrama de sequência do caso de uso 03-1](../../diagramas/images/diagrama-sequencia-UC03-1.png)
+
+![Diagrama de sequência: UC03-1](../../diagramas/images/diagrama-sequencia-UC03-1.png)
 
 #### UC03-2
 
+![Diagrama de sequência: UC03-2](../../diagramas/images/diagrama-sequencia-UC03-2.png)
 ## Rastreabilidade modelo-código
 
 Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (diagramas) e implementação (código).

@@ -1,0 +1,10 @@
+@startuml
+actor Membro
+actor Administrador
+
+activate app
+loop até digitar 0
+
+end
+
+@enduml

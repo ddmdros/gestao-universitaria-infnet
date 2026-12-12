@@ -1,0 +1,37 @@
+@startuml
+hide empty members
+'skinparam dpi 200
+
+abstract class Usuario{
+        - nome : String
+        - matricula : String
+        + toString() : String
+}
+
+class Membro extends Usuario{
+    - tipoMembro : TipoMembro
+    + Membro(nome : String, matricula : String, tipoMembro : TipoMembro)
+    + toString() : String
+}
+
+class Administrador extends Usuario{
+    + Administrador(nome : String, matricula : String)
+    + cadastraMembro(cadastro : Cadastro, membro : Membro) : void
+    + toString() : String
+}
+
+class Cadastro{
+    - cadastroMembros : Map<String, Membro>
+    ~ adicionaMembro(membro : Membro) : void
+}
+
+enum TipoMembro{
+    FUNCIONARIO
+    PROFESSOR
+    ALUNO
+}
+
+Cadastro "1" --> "0..*" Membro
+Administrador ..> Cadastro
+Membro "0..*" --> "1" TipoMembro
+@enduml

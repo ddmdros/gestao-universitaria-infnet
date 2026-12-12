@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+hide empty members
+package models{
+!include classes-acervo.puml
+!include classes-usuarios.puml
+}
+package ui{
+!include classes-ui.puml
+}
+package exceptions{
+!include classes-exceptions.puml
+}
+package utils{
+!include classes-utils.puml
+}
+
+hide members
+
+MenuConsole --> Acervo
+Livro ..> ValidadorIsbn
+Acervo ..> ValidadorIsbn
+AcervoConsole --> Acervo
+DadosSinteticosConsole --> Acervo
+
+@enduml

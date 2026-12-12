@@ -1,0 +1,45 @@
+@startuml
+hide empty members
+'skinparam dpi 200
+class Livro{
+    - id : String
+    - titulo : String
+    - autor : String
+    - isbn : String
+    - exemplares : List<Exemplar>
+    - qtdExemplaresCriados : long
+    + Livro(titulo : String, autor : String, isbn : String)
+    - {static} isbnValido(isbn : String) : boolean
+    - {static} qtdLivrosCriados : long
+    + adicionaExemplar(exemplar : Exemplar) : void
+    + geraProximoNumeroExemplar() : long
+}
+
+class Exemplar{
+    - codigoPatrimonio : String
+    - estadoConservacao : EstadoConservacao
+    - emprestado : boolean
+    - livro : Livro
+    + Exemplar(livro : Livro, estadoConservacao : EstadoConservacao)
+}
+
+class Acervo{
+    - acervoLivros : Map<String, Livro>
+    + retornaLivroDoAcervoComIsbn(isbn : String) : Optional<Livro>
+    + adicionaLivro(livro : Livro) : void
+    + adicionaExemplar(isbn : String, estadoConservacao : EstadoConservacao) : Exemplar
+}
+
+enum EstadoConservacao{
+    CONSERVADO
+    DANIFICADO
+    EM_REPARO
+    APOSENTADO
+}
+
+Livro "1" *-- "0..*" Exemplar
+Livro "0..*" <-- "1" Acervo
+Acervo ..> Exemplar : <<create>>
+Exemplar "0..*" --> "1" EstadoConservacao
+@enduml
+

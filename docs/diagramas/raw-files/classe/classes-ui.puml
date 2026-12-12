@@ -1,0 +1,41 @@
+@startuml
+hide empty members
+
+class MenuConsole{
+    - entradaConsole : EntradaConsole
+    - acervoConsole : AcervoConsole
+    - dadosSinteticosConsole : DadosSinteticosConsole
+    - acervo : Acervo
+    + executa() : void
+    + {static} exibeMenu() : void
+}
+
+class EntradaConsole{
+    - sc : Scanner
+    + leLinha(pergunta : String) : String
+    + leOpcao() : int
+}
+
+class DadosSinteticosConsole{
+    - entradaConsole : EntradaConsole
+    - acervo : Acervo
+    + gerarDadosSinteticos() : void
+}
+
+class AcervoConsole{
+    - entradaConsole : EntradaConsole
+    - acervo : Acervo
+    - leEstadoConservacao() : EstadoConservacao
+    + imprimeAcervo(acervo : Acervo) : void
+    + cadastrarLivro() : void
+    + cadastrarExemplar() : void
+}
+
+MenuConsole --> EntradaConsole
+MenuConsole *-- AcervoConsole
+MenuConsole *-- DadosSinteticosConsole
+AcervoConsole --> EntradaConsole
+DadosSinteticosConsole --> EntradaConsole
+
+
+@enduml

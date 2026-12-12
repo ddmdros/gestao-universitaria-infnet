@@ -1,0 +1,13 @@
+@startuml
+hide empty members
+
+class ValidadorIsbn{
+    + {static} normaliza(isbn : String) : String
+    + {static} validaIsbn10(isbn : String) : boolean
+    + {static} validaIsbn13(isbn : String) : boolean
+}
+
+class GeradorDadosSinteticos{
+    + {static} populaAcervo(acervo : Acervo) : void
+}
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+hide empty members
+
+class IsbnInvalidoException extends Exception{
+}
+
+class LivroDuplicadoException extends Exception{
+}
+
+class LivroInexistenteException extends Exception{
+}
+@enduml

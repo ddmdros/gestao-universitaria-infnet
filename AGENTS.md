@@ -1,12 +1,12 @@
 # Gestão de Biblioteca Universitária: instruções para agentes
 
-Repositório de entrega do aluno para **Projeto de Bloco: Desenvolvimento Back-End** (Infnet, ciclo 3.1, disciplina `pb`). É só do aluno: o agente lê, explica e revisa, e **não grava nada aqui**.
+Repositório de entrega do aluno para **Projeto de Bloco: Desenvolvimento Back-End** (Infnet, ciclo 3.1, disciplina `pb`). É só do aluno: o agente lê, explica e revisa, e **só grava edição mecânica em `.md` de `docs/`**.
 
 Regras de base: `../ciclo-3.1/AGENTS.md` (comuns ao ciclo) e `../ciclo-3.1/pb_back_end/AGENTS.md` (da disciplina). Onde divergirem, vale este arquivo. Em especial, a regra de commit proativo do ciclo **não vale aqui**.
 
 ## O que os hooks bloqueiam neste repositório
 
-- Criar, editar, mover ou apagar qualquer arquivo, inclusive `.claude/`, `.agent/`, `.git/` e este `AGENTS.md`.
+- Criar, editar, mover ou apagar qualquer arquivo, inclusive `.claude/`, `.agent/`, `.git/` e este `AGENTS.md`. Exceção: `Edit` em `.md` de `docs/` quando a mudança é só formatação (recuo, espaços, negrito, rótulos de passo) ou ponteiros (IDs e destinos de link). No relatório do TP1, também colar linhas que já existem em `docs/requisitos`, `docs/casos-de-uso` ou `docs/justificativas`. O agente lista no chat cada edição feita.
 - Criar commits, em qualquer repositório, a partir de uma sessão aberta aqui (`commit`, `cherry-pick`, `revert`, `am`), e comandos git que alteram o repositório (`add`, `push`, `pull`, `checkout`, `reset` e outros).
 - Editar diretamente os arquivos do ciclo que só scripts gravam, e escrever em `../ciclo-3.1/<disc>/tps/` (hooks do próprio ciclo).
 

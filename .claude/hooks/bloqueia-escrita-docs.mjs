@@ -1,11 +1,12 @@
 // Hook PreToolUse: impede o agente de escrever no projeto, com uma exceção.
-// Exceção: Edit/MultiEdit em .md de docs/casos-de-uso, docs/requisitos e
-// docs/infnet/TP1/justificativas, desde que a edição seja só mecânica:
+// Exceção: Edit/MultiEdit em qualquer .md de docs/, desde que a edição seja só
+// mecânica:
 //   - formatação: espaços, recuo, linhas em branco, negrito, marcador de lista,
 //     dois-pontos no fim de título, hífen;
 //   - rótulos de passo/extensão no início da linha (5. -> 6., 2.a.1 -> 2a1.);
 //   - ponteiros: IDs de requisito/decisão/pendência/UC (RF01 -> RF02,
 //     UC3.3 -> UC03.3, "UC 02" -> UC02) e destinos de link [texto](destino).
+// No relatório do TP1 também vale colar linhas que já existem nos docs do aluno.
 // Qualquer outra mudança de texto é bloqueada. Write (arquivo novo ou inteiro),
 // Bash e PowerShell continuam bloqueados.
 // Recebe o JSON da ferramenta pela entrada padrão. Exit 2 = bloqueia a chamada
@@ -17,14 +18,15 @@ const input = JSON.parse(readFileSync(0, "utf8"));
 const projectDir = resolve(process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd());
 
 const MENSAGEM =
-  "Bloqueado pelo hook: agentes não podem escrever em nenhum lugar de gestao-universitaria-infnet. Faça a alteração manualmente.";
+  "Bloqueado pelo hook: em gestao-universitaria-infnet agentes só podem fazer edição mecânica (Edit) em .md de docs/. Mande a alteração no chat para o aluno aplicar.";
 const MENSAGEM_CONTEUDO =
   "Bloqueado pelo hook: a edição muda texto, não só formatação ou ponteiros (IDs e links). Mande o trecho no chat para o aluno aplicar.";
 
-const PASTAS_EDITAVEIS = ["docs/casos-de-uso", "docs/requisitos", "docs/infnet/TP1/justificativas"];
+const PASTA_EDITAVEL = "docs";
+const FONTES_DE_COLAGEM = ["docs/casos-de-uso", "docs/requisitos", "docs/justificativas"];
 const ARQUIVOS_DE_COLAGEM = ["docs/infnet/TP1/relatorio.md"];
 const MENSAGEM_COLAGEM =
-    "Bloqueado pelo hook: no relatório o agente só pode colar linhas que já existem em docs/requisitos, docs/casos-de-uso ou docs/infnet/TP1/justificativas.";
+  "Bloqueado pelo hook: neste relatório o agente só pode fazer edição mecânica ou colar linhas que já existem em docs/requisitos, docs/casos-de-uso ou docs/justificativas.";
 
 function deColagem(caminho) {
   const rel = caminhoRelativo(caminho).split(sep).join("/");
@@ -48,7 +50,7 @@ function linhasDoAluno() {
       }
     }
   };
-  for (const pasta of PASTAS_EDITAVEIS) visitar(resolve(projectDir, pasta));
+  for (const pasta of FONTES_DE_COLAGEM) visitar(resolve(projectDir, pasta));
   return linhas;
 }
 
@@ -57,12 +59,11 @@ function edicaoDeColagem(edits) {
   return edits.every((e) => {
     const antigas = new Set(String(e.old_string ?? "").split("\n").map(normalizarLinha));
     return String(e.new_string ?? "")
-        .split("\n")
-        .map(normalizarLinha)
-        .every((l) => l === "" || antigas.has(l) || fontes.has(l));
+      .split("\n")
+      .map(normalizarLinha)
+      .every((l) => l === "" || antigas.has(l) || fontes.has(l));
   });
 }
-
 
 function caminhoRelativo(caminho) {
   const alvo = resolve(input.cwd || projectDir, caminho);
@@ -76,7 +77,7 @@ function dentroDoProjeto(caminho) {
 
 function editavel(caminho) {
   const rel = caminhoRelativo(caminho).split(sep).join("/");
-  return rel.endsWith(".md") && PASTAS_EDITAVEIS.some((p) => rel.startsWith(p + "/"));
+  return rel.endsWith(".md") && rel.startsWith(PASTA_EDITAVEL + "/");
 }
 
 // Reduz o texto ao que importa: some com formatação, rótulos e ponteiros.
@@ -109,15 +110,10 @@ if (["Edit", "MultiEdit"].includes(input.tool_name)) {
 
   if (alvo && dentroDoProjeto(alvo)) {
     const edits = input.tool_name === "Edit" ? [input.tool_input] : input.tool_input?.edits || [];
-    if (deColagem(alvo)) {
-      if (!edicaoDeColagem(edits)) {
-        bloquear = true;
-        mensagem = MENSAGEM_COLAGEM;
-      }
-    } else if (!editavel(alvo)) bloquear = true;
-    else if (!edicaoMecanica(edits)) {
+    if (!editavel(alvo)) bloquear = true;
+    else if (!edicaoMecanica(edits) && !(deColagem(alvo) && edicaoDeColagem(edits))) {
       bloquear = true;
-      mensagem = MENSAGEM_CONTEUDO;
+      mensagem = deColagem(alvo) ? MENSAGEM_COLAGEM : MENSAGEM_CONTEUDO;
     }
   }
 } else if (["Write", "NotebookEdit"].includes(input.tool_name)) {

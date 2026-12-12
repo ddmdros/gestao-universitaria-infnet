@@ -48,43 +48,43 @@ Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engen
 
 ## Rastreabilidade modelo-código
 
-Aponta o caminho de cada classe a partir do src/:
+Aponta o caminho de cada classe a partir do `src/`:
 
-| Classe no diagrama        | Arquivo em src/                                                                                         | Situação                                        |
-|---------------------------|---------------------------------------------------------------------------------------------------------|-------------------------------------------------|
-| Livro                     | [src/models/Livro.java](../../../src/models/Livro.java)                                                 | Conforme, com omissões (DM03, DM04, DM05)       |
-| Exemplar                  | [src/models/Exemplar.java](../../../src/models/Exemplar.java)                                           | Conforme, com omissões (DM04, DM05)             |
-| Acervo                    | [src/models/Acervo.java](../../../src/models/Acervo.java)                                               | Conforme, com omissões (DM03, DM04, DM05)       |
-| EstadoConservacao         | [src/models/EstadoConservacao.java](../../../src/models/EstadoConservacao.java)                         | Conforme                                        |
-| TipoMembro                | [src/models/TipoMembro.java](../../../src/models/TipoMembro.java)                                       | Conforme                                        |
-| Usuario                   | [src/models/Usuario.java](../../../src/models/Usuario.java)                                             | Conforme, com omissões (DM04, DM05)             |
-| Administrador             | [src/models/Administrador.java](../../../src/models/Administrador.java)                                 | Conforme                                        |
-| Cadastro                  | [src/models/Cadastro.java](../../../src/models/Cadastro.java)                                           | Conforme, com omissões (DM04, DM05)             |
-| Membro                    | [src/models/Membro.java](../../../src/models/Membro.java)                                               | Conforme, com omissões (DM05)                   |
-| AcervoConsole             | [src/ui/AcervoConsole.java](../../../src/ui/AcervoConsole.java)                                         | Conforme, com omissões (DM04, DM05)             |
-| DadosSinteticosConsole    | [src/ui/DadosSinteticosConsole.java](../../../src/ui/DadosSinteticosConsole.java)                       | Conforme, com omissões (DM01, DM04, DM05, DM07) |
-| EntradaConsole            | [src/ui/EntradaConsole.java](../../../src/ui/EntradaConsole.java)                                       | Conforme, com omissões (DM04, DM05)             |
-| MenuConsole               | [src/ui/MenuConsole.java](../../../src/ui/MenuConsole.java)                                             | Conforme, com omissões (DM04, DM05)             |
-| GeradorDadosSinteticos    | [src/utils/GeradorDadosSinteticos.java](../../../src/utils/GeradorDadosSinteticos.java)                 | Conforme, com omissões (DM07)                   |
-| ValidadorIsbn             | [src/utils/ValidadorIsbn.java](../../../src/utils/ValidadorIsbn.java)                                   | Conforme, com omissões (DM01)                   |
-| IsbnInvalidoException     | [src/exceptions/IsbnInvalidoException.java](../../../src/exceptions/IsbnInvalidoException.java)         | Conforme, com omissões (DM05)                   |
-| LivroDuplicadoException   | [src/exceptions/LivroDuplicadoException.java](../../../src/exceptions/LivroDuplicadoException.java)     | Conforme, com omissões (DM05)                   |
-| LivroInexistenteException | [src/exceptions/LivroInexistenteException.java](../../../src/exceptions/LivroInexistenteException.java) | Conforme, com omissões (DM05)                   |
+| Classe no diagrama          | Arquivo em `src/`                                                                                         | Situação                                        |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------|-------------------------------------------------|
+| `Livro`                     | [`src/models/Livro.java`](../../../src/models/Livro.java)                                                 | Conforme, com omissões (DM03, DM04, DM05)       |
+| `Exemplar`                  | [`src/models/Exemplar.java`](../../../src/models/Exemplar.java)                                           | Conforme, com omissões (DM04, DM05)             |
+| `Acervo`                    | [`src/models/Acervo.java`](../../../src/models/Acervo.java)                                               | Conforme, com omissões (DM03, DM04, DM05)       |
+| `EstadoConservacao`         | [`src/models/EstadoConservacao.java`](../../../src/models/EstadoConservacao.java)                         | Conforme                                        |
+| `TipoMembro`                | [`src/models/TipoMembro.java`](../../../src/models/TipoMembro.java)                                       | Conforme                                        |
+| `Usuario`                   | [`src/models/Usuario.java`](../../../src/models/Usuario.java)                                             | Conforme, com omissões (DM04, DM05)             |
+| `Administrador`             | [`src/models/Administrador.java`](../../../src/models/Administrador.java)                                 | Conforme                                        |
+| `Cadastro`                  | [`src/models/Cadastro.java`](../../../src/models/Cadastro.java)                                           | Conforme, com omissões (DM04, DM05)             |
+| `Membro`                    | [`src/models/Membro.java`](../../../src/models/Membro.java)                                               | Conforme, com omissões (DM05)                   |
+| `AcervoConsole`             | [`src/ui/AcervoConsole.java`](../../../src/ui/AcervoConsole.java)                                         | Conforme, com omissões (DM04, DM05)             |
+| `DadosSinteticosConsole`    | [`src/ui/DadosSinteticosConsole.java`](../../../src/ui/DadosSinteticosConsole.java)                       | Conforme, com omissões (DM01, DM04, DM05, DM07) |
+| `EntradaConsole`            | [`src/ui/EntradaConsole.java`](../../../src/ui/EntradaConsole.java)                                       | Conforme, com omissões (DM04, DM05)             |
+| `MenuConsole`               | [`src/ui/MenuConsole.java`](../../../src/ui/MenuConsole.java)                                             | Conforme, com omissões (DM04, DM05)             |
+| `GeradorDadosSinteticos`    | [`src/utils/GeradorDadosSinteticos.java`](../../../src/utils/GeradorDadosSinteticos.java)                 | Conforme, com omissões (DM07)                   |
+| `ValidadorIsbn`             | [`src/utils/ValidadorIsbn.java`](../../../src/utils/ValidadorIsbn.java)                                   | Conforme, com omissões (DM01)                   |
+| `IsbnInvalidoException`     | [`src/exceptions/IsbnInvalidoException.java`](../../../src/exceptions/IsbnInvalidoException.java)         | Conforme, com omissões (DM05)                   |
+| `LivroDuplicadoException`   | [`src/exceptions/LivroDuplicadoException.java`](../../../src/exceptions/LivroDuplicadoException.java)     | Conforme, com omissões (DM05)                   |
+| `LivroInexistenteException` | [`src/exceptions/LivroInexistenteException.java`](../../../src/exceptions/LivroInexistenteException.java) | Conforme, com omissões (DM05)                   |
 
 ## Decisões de Modelagem (DMs)
 
 Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (diagramas) e implementação (código).
 
-| ID   | Descrição                                                                                                                                                                                                      |
-|------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| DM01 | Optei por não inserir métodos privados no diagrama de classes para não poluir tanto o diagrama (exceto isbnValido e leEstadoConservacao, que aparecem nas sequências).                                         |
-| DM02 | Não incluí o BibliotecaApp no diagrama de classes porque ela só tem o main.                                                                                                                                    |
-| DM03 | Não marquei no diagrama quem lança as exceções, pois marcar isso criaria setas que cruzariam o diagrama.                                                                                                       |
-| DM04 | Omiti o modificador `final` dos atributos e os métodos `toString()` dos diagramas de classes. (A exceção são os `toString()` das classes que demonstram polimorfismo e herança)                                |
-| DM05 | Omiti getters e construtores do diagrama de classes (exceto os construtores de Livro, Exemplar, Membro e Administrador, pois é interessante demonstrar quais campos são obrigatórios nessas classes).          |
-| DM06 | O diagrama de classes estava ficando grande e, por isso, muitas informações importantes estavam ficando de fora. Refatorei e dividi em cinco subdiagramas.                                                     |
-| DM07 | Em GeradorDadosSinteticos, omiti a seta vinda de DadosSinteticosConsole, pois ela cruzava linhas no diagrama. Omiti testeCriaUsuarios() e main(), pois são temporários.                                        |
-| DM08 | EntradaConsole não aparece nas sequências, ele só lê o teclado. É uma abstração deliberada para fins de simplificação.                                                                                         |
+| ID   | Descrição                                                                                                                                                                                                     |
+|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DM01 | Optei por não inserir métodos privados no diagrama de classes para não poluir tanto o diagrama (exceto `isbnValido` e `leEstadoConservacao`, que aparecem nas sequências).                                    |
+| DM02 | Não incluí o `BibliotecaApp` no diagrama de classes porque ela só tem o `main`.                                                                                                                               |
+| DM03 | Não marquei no diagrama quem lança as exceções, pois marcar isso criaria setas que cruzariam o diagrama.                                                                                                      |
+| DM04 | Omiti o modificador `final` dos atributos e os métodos `toString()` dos diagramas de classes. (A exceção são os `toString()` das classes que demonstram polimorfismo e herança)                               |
+| DM05 | Omiti getters e construtores do diagrama de classes (exceto os construtores de `Livro`, `Exemplar`, `Membro` e `Administrador`, pois é interessante demonstrar quais campos são obrigatórios nessas classes). |
+| DM06 | O diagrama de classes estava ficando grande e, por isso, muitas informações importantes estavam ficando de fora. Refatorei e dividi em cinco subdiagramas.                                                    |
+| DM07 | Em `GeradorDadosSinteticos`, omiti a seta vinda de `DadosSinteticosConsole`, pois ela cruzava linhas no diagrama. Omiti `testeCriaUsuarios()` e `main()`, pois são temporários.                               |
+| DM08 | `EntradaConsole` não aparece nas sequências, ele só lê o teclado. É uma abstração deliberada para fins de simplificação.                                                                                      |
 
 ## Uso de ferramentas de IA
 

@@ -23,17 +23,18 @@ public class MenuConsole {
             exibeMenu();
             opcao = entradaConsole.leOpcao();
             switch (opcao) {
-//                case 1 -> criarCredenciais();
-//                case 2 -> realizarAutenticacao();
-                case 3 -> acervoConsole.cadastrarLivro();
-                case 4 -> acervoConsole.cadastrarExemplar();
-//                case 5 -> atualizarLivro();
-//                case 6 -> atualizarExemplar();
-//                case 7 -> removerLivro();
-//                case 8 -> removerExemplar();
-//                case 9 -> realizarEmprestimo();
-                case 10 -> dadosSinteticosConsole.gerarDadosSinteticos();
-                case 11 -> acervoConsole.imprimeAcervo(acervo);
+                case 1 -> acervoConsole.cadastrarLivro();
+                case 2 -> acervoConsole.cadastrarExemplar();
+                case 3 -> dadosSinteticosConsole.gerarDadosSinteticos();
+                case 4 -> acervoConsole.imprimeAcervo(acervo);
+// TODO
+//                case x -> atualizarLivro();
+//                case x -> atualizarExemplar();
+//                case x -> removerLivro();
+//                case x -> removerExemplar();
+//                case x -> realizarEmprestimo();
+//                case x -> criarCredenciais();
+//                case x -> realizarAutenticacao();
                 case 0 -> System.out.println("Encerrando o programa...");
                 default -> System.out.println("Opção inválida. Tente novamente.");
             }
@@ -42,18 +43,10 @@ public class MenuConsole {
 
     public static void exibeMenu() {
         System.out.println("\n*** MENU ADM***");
-        System.out.println("1. Cadastrar credenciais [NÃO IMPLEMENTADO]");
-        System.out.println("2. Realizar autenticação [NÃO IMPLEMENTADO]");
-        System.out.println("3. Cadastrar livro");
-        System.out.println("4. Cadastrar exemplar");
-        System.out.println("5. Atualizar livro [NÃO IMPLEMENTADO]");
-        System.out.println("6. Atualizar exemplar [NÃO IMPLEMENTADO]");
-        System.out.println("7. Remover livro [NÃO IMPLEMENTADO]");
-        System.out.println("8. Remover exemplar [NÃO IMPLEMENTADO]");
-        System.out.println("9. Realizar empréstimo [NÃO IMPLEMENTADO]");
-        System.out.println("10. Gerar dados sintéticos");
-        System.out.println("11. Imprimir acervo");
+        System.out.println("1. Cadastrar livro");
+        System.out.println("2. Cadastrar exemplar");
+        System.out.println("3. Gerar dados sintéticos");
+        System.out.println("4. Imprimir acervo");
         System.out.println("0. Sair\n");
     }
-
 }

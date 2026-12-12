@@ -1,8 +1,8 @@
 package models;
 
 public abstract class Usuario {
-    private String nome;
-    private String matricula;
+    private final String nome;
+    private final String matricula;
 
     public Usuario(String nome, String matricula){
         this.nome = nome;

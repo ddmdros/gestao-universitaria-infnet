@@ -10,7 +10,9 @@ package models{
     - tipoMembro : TipoMembro
     }
 
+
     class Administrador extends Usuario{
+    + cadastraMembro(membro : Membro) : void
     }
 
     class Livro{
@@ -121,15 +123,16 @@ package exceptions{
 }
 
 Livro "1" *-- "0..*" Exemplar
-Livro ..> ValidadorIsbn
+'Livro ..> ValidadorIsbn
 Livro "0..*" <-- "1" Acervo
 
 Acervo ..> Exemplar : <<create>>
-Acervo ..> ValidadorIsbn
+'Acervo ..> ValidadorIsbn
 
-MenuConsole --> Acervo
-MenuConsole ..> Livro : <<create>>
+'MenuConsole --> Acervo
+'MenuConsole ..> Livro : <<create>>
 
-Exemplar --> EstadoConservacao
-Membro --> TipoMembro
+Exemplar "1" *-- "1" EstadoConservacao
+Membro "1" *-- "1" TipoMembro
+
 @enduml

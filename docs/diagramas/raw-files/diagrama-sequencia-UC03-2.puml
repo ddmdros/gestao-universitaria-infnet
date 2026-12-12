@@ -1,15 +1,16 @@
 @startuml
 actor Administrador
-participant ":MenuConsole" as app
+participant ":AcervoConsole" as app
 participant ":Acervo" as Acervo
 participant ":Livro" as Livro
+participant ":Exemplar" as Exemplar
 
 activate app
 loop até digitar 0
     Administrador -> app : informa(isbn)
-    Administrador -> app : informa(opcao)
     app -> app : leEstadoConservacao()
     activate app
+    Administrador -> app : informa(opcao)
     return estadoConservacao
     alt estadoConservacao == null
         app --> Administrador : mostra o erro
@@ -28,10 +29,13 @@ loop até digitar 0
                     activate Exemplar
                     Exemplar -> Livro : geraProximoNumeroExemplar()
                     activate Livro
+                    Livro --> Exemplar : numeroProximoExemplar
                     deactivate Livro
+                    Exemplar --> Acervo : exemplar
                     deactivate Exemplar
                     Acervo -> Livro : adicionaExemplar(exemplar)
                     activate Livro
+                    Livro --> Acervo
                     deactivate Livro
                     Acervo --> app : exemplar
                     deactivate Acervo

@@ -38,6 +38,10 @@ Projeto avaliativo integrado à disciplina de Projeto de Bloco do curso de Engen
 
 ### Diagramas de sequência
 
+#### UC01
+
+![Diagrama de sequência: UC01](../../diagramas/images/diagrama-sequencia-UC01.png)
+
 #### UC03-1
 
 ![Diagrama de sequência: UC03-1](../../diagramas/images/diagrama-sequencia-UC03-1.png)

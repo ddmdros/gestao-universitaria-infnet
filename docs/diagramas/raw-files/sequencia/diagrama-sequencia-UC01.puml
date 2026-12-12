@@ -1,10 +1,18 @@
 @startuml
-actor Membro
-actor Administrador
+actor Administrador as AdmAtor
+participant ":Membro" as Membro
+participant ":Administrador" as Adm
+participant ":Cadastro" as Cadastro
 
-activate app
-loop até digitar 0
+create Membro
+AdmAtor -> Membro : <<create>> (nome, matricula, tipoMembro)
 
-end
-
+AdmAtor -> Adm : cadastraMembro(cadastro, membro)
+activate Adm
+Adm -> Cadastro : adicionaMembro(membro)
+activate Cadastro
+Cadastro --> Adm
+deactivate Cadastro
+Adm --> AdmAtor
+deactivate Adm
 @enduml

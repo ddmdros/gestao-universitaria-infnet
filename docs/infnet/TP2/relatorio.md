@@ -89,6 +89,7 @@ Elenca Decisões de Modelagem (DM) de itens que divergem entre o planejamento (d
 | DM06 | O diagrama de classes estava ficando grande e, por isso, muitas informações importantes estavam ficando de fora. Refatorei e dividi em cinco subdiagramas.                                                    |
 | DM07 | Em `GeradorDadosSinteticos`, omiti a seta vinda de `DadosSinteticosConsole`, pois ela cruzava linhas no diagrama. Omiti `testeCriaUsuarios()` e `main()`, pois são temporários.                               |
 | DM08 | `EntradaConsole` não aparece nas sequências, ele só lê o teclado. É uma abstração deliberada para fins de simplificação.                                                                                      |
+| DM09 | O diagrama `diagrama-sequencia-UC01.puml` só implementa o passo 3 do UC01. |
 
 ## Uso de ferramentas de IA
 

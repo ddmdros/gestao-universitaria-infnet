@@ -5,6 +5,9 @@ import exceptions.LivroDuplicadoException;
 import exceptions.LivroInexistenteException;
 import models.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GeradorDadosSinteticos {
 
     public static void populaAcervo(Acervo acervo)
@@ -31,12 +34,25 @@ public class GeradorDadosSinteticos {
         Membro professor = new Membro ("nome do professor", "matricula do professor", TipoMembro.PROFESSOR);
         Administrador admTeste = new Administrador("nome do adm", "matricula do adm");
 
+        List<Usuario> listaUsuarios = new ArrayList<>();
+        listaUsuarios.add(aluno);
+        listaUsuarios.add(funcionario);
+        listaUsuarios.add(professor);
+        listaUsuarios.add(admTeste);
+
+
+        System.out.println("========TESTE FOR EACH COM POLIMORFISMO======");
+        for(Usuario usuario : listaUsuarios){
+            System.out.println(usuario);
+        }
+
         admTeste.cadastraMembro(cadastro, aluno);
         admTeste.cadastraMembro(cadastro, funcionario);
         admTeste.cadastraMembro(cadastro, professor);
 
         var cadastroMembros = cadastro.getCadastroMembros();
 
+        System.out.println("==========TESTE FOR EACH IMPLEMENTAÇÃO UC01 passo 3===========");
         for(Membro membro : cadastroMembros.values()){
             System.out.println(membro);
         }
